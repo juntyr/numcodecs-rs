@@ -18,6 +18,8 @@
 //! wasm32 guest-side bindings for the [`numcodecs`] API, which allows you to
 //! export one [`StaticCodec`] from a WASM component.
 
+#![allow(clippy::multiple_crate_versions)]
+
 // Required in docs and the [`export_codec`] macro
 #[doc(hidden)]
 pub use numcodecs;

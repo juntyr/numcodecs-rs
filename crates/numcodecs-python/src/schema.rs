@@ -524,7 +524,7 @@ impl JsonToPythonFormatter {
         //  - serde_json::ser::CompactFormatter only writes valid UTF8 bytes
         #[expect(unsafe_code)]
         let mut ser = serde_json::Serializer::with_formatter(unsafe { buffer.as_mut_vec() }, Self);
-        #[allow(clippy::expect_used)]
+        #[expect(clippy::expect_used)]
         serde::Serialize::serialize(value, &mut ser)
             .expect("JSON value must not fail to serialize");
     }

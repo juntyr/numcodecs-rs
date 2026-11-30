@@ -1,4 +1,5 @@
 #![expect(missing_docs)]
+#![expect(clippy::unwrap_used)]
 
 use ::{
     log as _, ndarray as _, num_traits as _, numcodecs_jpeg2000::Jpeg2000CompressionMode,

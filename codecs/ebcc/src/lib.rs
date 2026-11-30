@@ -332,7 +332,7 @@ pub struct EbccCodingError(ebcc::EBCCError);
 ///   two dimensions or the last two dimensions are not at least 32x32
 /// - [`EbccCodecError::EbccEncodeFailed`] if encoding with EBCC failed
 /// - [`EbccCodecError::SliceEncodeFailed`] if encoding a 3D slice failed
-#[allow(clippy::missing_panics_doc)]
+#[expect(clippy::missing_panics_doc)]
 pub fn compress<S: Data<Elem = f32>, D: Dimension>(
     data: ArrayBase<S, D>,
     residual: EbccResidualType,
@@ -667,7 +667,7 @@ mod tests {
 
         // Check compression ratio
         let original_size = data.len() * std::mem::size_of::<f32>();
-        #[allow(clippy::cast_precision_loss)]
+        #[expect(clippy::cast_precision_loss)]
         let compression_ratio = original_size as f64 / encoded.len() as f64;
 
         assert!(
@@ -731,7 +731,7 @@ mod tests {
 
         // Check compression ratio
         let original_size = data.len() * std::mem::size_of::<f32>();
-        #[allow(clippy::cast_precision_loss)]
+        #[expect(clippy::cast_precision_loss)]
         let compression_ratio = original_size as f64 / encoded.len() as f64;
 
         assert!(

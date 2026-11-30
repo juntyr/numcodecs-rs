@@ -2,7 +2,7 @@
 //! - the MIT/Apache 2.0 licensed <https://github.com/Neopallium/jpeg2k>, and
 //! - the MIT/Apache 2.0 licensed <https://github.com/noritada/grib-rs>
 
-#![allow(unsafe_code)] // FFI
+#![expect(unsafe_code)] // FFI
 
 use std::{convert::Infallible, mem::MaybeUninit};
 
@@ -49,14 +49,14 @@ pub enum Jpeg2000Error {
     DecodedDataSignMismatch,
 }
 
-#[allow(clippy::upper_case_acronyms)]
+#[expect(clippy::upper_case_acronyms)]
 pub enum Jpeg2000CompressionMode {
     PSNR(f32),
     Rate(f32),
     Lossless,
 }
 
-#[allow(clippy::needless_pass_by_value)]
+#[expect(clippy::needless_pass_by_value)]
 pub fn encode_into<T: Jpeg2000Element>(
     data: impl IntoIterator<Item = T>,
     width: usize,
@@ -198,7 +198,7 @@ impl Jpeg2000Element for i8 {
         Ok(i32::from(self))
     }
 
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(clippy::cast_possible_truncation)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }
@@ -214,7 +214,7 @@ impl Jpeg2000Element for u8 {
         Ok(i32::from(self))
     }
 
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }
@@ -230,7 +230,7 @@ impl Jpeg2000Element for i16 {
         Ok(i32::from(self))
     }
 
-    #[allow(clippy::cast_possible_truncation)]
+    #[expect(clippy::cast_possible_truncation)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }
@@ -246,7 +246,7 @@ impl Jpeg2000Element for u16 {
         Ok(i32::from(self))
     }
 
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }
@@ -277,11 +277,11 @@ impl Jpeg2000Element for i32 {
 impl Jpeg2000Element for u32 {
     type Error = ();
 
-    #[allow(clippy::use_self)]
+    #[expect(clippy::use_self)]
     const NBITS: u32 = 25; // FIXME: no idea why OpenJPEG doesn't support more
     const SIGNED: bool = false;
 
-    #[allow(clippy::cast_possible_wrap)]
+    #[expect(clippy::cast_possible_wrap)]
     fn into_i32(self) -> Result<i32, Self::Error> {
         const MAX: u32 = u32::MAX / (1 << (u32::BITS - u32::NBITS));
 
@@ -292,7 +292,7 @@ impl Jpeg2000Element for u32 {
         }
     }
 
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(clippy::cast_sign_loss)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }
@@ -305,7 +305,7 @@ impl Jpeg2000Element for i64 {
     const SIGNED: bool = true;
 
     fn into_i32(self) -> Result<i32, Self::Error> {
-        #[allow(clippy::option_if_let_else)]
+        #[expect(clippy::option_if_let_else)]
         match i32::try_from(self) {
             Ok(x) => i32::into_i32(x),
             Err(_) => Err(()),
@@ -324,14 +324,14 @@ impl Jpeg2000Element for u64 {
     const SIGNED: bool = false;
 
     fn into_i32(self) -> Result<i32, Self::Error> {
-        #[allow(clippy::option_if_let_else)]
+        #[expect(clippy::option_if_let_else)]
         match u32::try_from(self) {
             Ok(x) => u32::into_i32(x),
             Err(_) => Err(()),
         }
     }
 
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    #[expect(clippy::cast_sign_loss)]
     fn from_i32(x: i32) -> Self {
         x as Self
     }

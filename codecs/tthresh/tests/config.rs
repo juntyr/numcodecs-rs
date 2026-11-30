@@ -1,4 +1,5 @@
 #![expect(missing_docs)]
+#![expect(clippy::unwrap_used)]
 
 use ::{ndarray as _, num_traits as _, schemars as _, thiserror as _, tthresh as _};
 

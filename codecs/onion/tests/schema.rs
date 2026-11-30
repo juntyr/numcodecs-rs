@@ -11,7 +11,7 @@ fn schema() {
         .codec_config_schema()
         .to_value();
 
-    #[expect(clippy::manual_assert, clippy::panic)]
+    #[expect(clippy::panic)]
     if Some(&schema)
         != serde_json::from_str(include_str!("schema.json"))
             .ok()

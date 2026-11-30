@@ -6,7 +6,7 @@ use numcodecs_fourier_network::FourierNetworkCodec;
 use ::{
     burn as _, bytemuck as _, itertools as _, log as _, ndarray as _, num_traits as _,
     schemars as _, serde as _, serde_json as _, simple_logger as _, thiserror as _,
-    wasm_bindgen as _,
+    wasm_bindgen as _, uuid as _
 };
 
 #[test]
@@ -15,7 +15,7 @@ fn schema() {
         .codec_config_schema()
         .to_value();
 
-    #[expect(clippy::manual_assert, clippy::panic)]
+    #[expect(clippy::panic)]
     if Some(&schema)
         != serde_json::from_str(include_str!("schema.json"))
             .ok()

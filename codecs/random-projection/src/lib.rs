@@ -1036,9 +1036,9 @@ mod tests {
             projection,
         )
         .expect("projecting must not fail");
+        #[allow(clippy::let_and_return)]
         let reconstructed = reconstruct_with_projection(projected, seed, projection)
             .expect("reconstruction must not fail");
-        #[expect(clippy::let_and_return)]
         reconstructed
     }
 

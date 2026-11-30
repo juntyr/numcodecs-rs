@@ -37,7 +37,7 @@ impl<'a> DecodeStream<'a> {
         Self { stream, _buf: buf }
     }
 
-    #[allow(clippy::needless_pass_by_ref_mut)]
+    #[expect(clippy::needless_pass_by_ref_mut)]
     pub const fn as_raw(&mut self) -> *mut openjpeg_sys::opj_stream_t {
         self.stream
     }
@@ -65,7 +65,7 @@ extern "C" fn buf_read_stream_read_fn(
 
 extern "C" fn buf_read_stream_skip_fn(nb_bytes: i64, p_data: *mut c_void) -> i64 {
     let slice: &mut WrappedSlice = unsafe { &mut *p_data.cast() };
-    #[allow(
+    #[expect(
         clippy::cast_sign_loss,
         clippy::cast_possible_truncation,
         clippy::cast_possible_wrap
@@ -77,7 +77,7 @@ extern "C" fn buf_read_stream_skip_fn(nb_bytes: i64, p_data: *mut c_void) -> i64
 
 extern "C" fn buf_read_stream_seek_fn(nb_bytes: i64, p_data: *mut c_void) -> i32 {
     let slice: &mut WrappedSlice = unsafe { &mut *p_data.cast() };
-    #[allow(clippy::cast_sign_loss, clippy::cast_possible_truncation)]
+    #[expect(clippy::cast_sign_loss, clippy::cast_possible_truncation)]
     let seek_offset = nb_bytes as usize;
     let new_offset = slice.seek(seek_offset);
 
@@ -150,7 +150,7 @@ impl<'a> EncodeStream<'a> {
         Self { stream, _buf: buf }
     }
 
-    #[allow(clippy::needless_pass_by_ref_mut)]
+    #[expect(clippy::needless_pass_by_ref_mut)]
     pub const fn as_raw(&mut self) -> *mut openjpeg_sys::opj_stream_t {
         self.stream
     }

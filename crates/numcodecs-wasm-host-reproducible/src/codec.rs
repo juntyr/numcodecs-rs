@@ -95,7 +95,7 @@ where
     /// with the component fails.
     pub fn try_drop(mut self) -> Result<(), ReproducibleWasmCodecError> {
         // keep in sync with drop
-        let mut store = self
+        let store = self
             .store
             .get_mut()
             .map_err(|_| ReproducibleWasmCodecError::Poisoned {
@@ -104,7 +104,7 @@ where
 
         let result =
             self.codec
-                .try_drop(&mut store)
+                .try_drop(&mut *store)
                 .map_err(|source| ReproducibleWasmCodecError::Runtime {
                     codec_id: self.ty.codec_id.clone(),
                     source,
@@ -162,11 +162,11 @@ where
 {
     fn drop(&mut self) {
         // keep in sync with try_drop
-        let Ok(mut store) = self.store.get_mut() else {
+        let Ok(store) = self.store.get_mut() else {
             return;
         };
 
-        let result = self.codec.try_drop(&mut store);
+        let result = self.codec.try_drop(&mut *store);
         std::mem::drop(result);
 
         let results = self.instance.drop(store);

@@ -1,4 +1,5 @@
 #![expect(missing_docs)]
+#![expect(clippy::unwrap_used)]
 
 use numcodecs::StaticCodec;
 use numcodecs_random_projection::RandomProjectionCodec;

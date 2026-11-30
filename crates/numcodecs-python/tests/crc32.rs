@@ -2,7 +2,7 @@
 
 use ::{
     convert_case as _, pythonize as _, schemars as _, serde as _, serde_transcode as _,
-    thiserror as _,
+    thiserror as _, numcodecs_registry as _
 };
 use ndarray::{Array1, ArrayView1};
 use numcodecs::{AnyArray, AnyArrayView, AnyCowArray, Codec, DynCodec, DynCodecType};

@@ -81,7 +81,7 @@ impl Image {
         Ok(Self { image })
     }
 
-    #[allow(clippy::needless_pass_by_ref_mut)]
+    #[expect(clippy::needless_pass_by_ref_mut)]
     pub const fn as_raw(&mut self) -> *mut openjpeg_sys::opj_image_t {
         self.image.as_ptr()
     }

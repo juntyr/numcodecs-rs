@@ -112,7 +112,7 @@ impl Drop for RustCodecType {
     fn drop(&mut self) {
         Python::attach(|py| {
             py.detach(|| {
-                #[allow(unsafe_code)]
+                #[expect(unsafe_code)]
                 unsafe {
                     ManuallyDrop::drop(&mut self.ty);
                 }
@@ -235,7 +235,7 @@ impl Drop for RustCodec {
     fn drop(&mut self) {
         Python::attach(|py| {
             py.detach(|| {
-                #[allow(unsafe_code)]
+                #[expect(unsafe_code)]
                 unsafe {
                     ManuallyDrop::drop(&mut self.codec);
                 }

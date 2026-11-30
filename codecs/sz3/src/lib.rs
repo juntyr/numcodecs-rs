@@ -878,16 +878,19 @@ mod tests {
             Ok(())
         }
 
-        compress_decompress(0_u8..42, |x| AnyArrayViewMut::U8(x))?;
-        compress_decompress(-42_i8..42, |x| AnyArrayViewMut::I8(x))?;
-        compress_decompress(0_u16..42, |x| AnyArrayViewMut::U16(x))?;
-        compress_decompress(-42_i16..42, |x| AnyArrayViewMut::I16(x))?;
-        compress_decompress(0_u32..42, |x| AnyArrayViewMut::U32(x))?;
-        compress_decompress(-42_i32..42, |x| AnyArrayViewMut::I32(x))?;
-        compress_decompress(0_u64..42, |x| AnyArrayViewMut::U64(x))?;
-        compress_decompress(-42_i64..42, |x| AnyArrayViewMut::I64(x))?;
-        compress_decompress((-42_i16..42).map(f32::from), |x| AnyArrayViewMut::F32(x))?;
-        compress_decompress((-42_i16..42).map(f64::from), |x| AnyArrayViewMut::F64(x))?;
+        #[expect(clippy::redundant_closure)]
+        {
+            compress_decompress(0_u8..42, |x| AnyArrayViewMut::U8(x))?;
+            compress_decompress(-42_i8..42, |x| AnyArrayViewMut::I8(x))?;
+            compress_decompress(0_u16..42, |x| AnyArrayViewMut::U16(x))?;
+            compress_decompress(-42_i16..42, |x| AnyArrayViewMut::I16(x))?;
+            compress_decompress(0_u32..42, |x| AnyArrayViewMut::U32(x))?;
+            compress_decompress(-42_i32..42, |x| AnyArrayViewMut::I32(x))?;
+            compress_decompress(0_u64..42, |x| AnyArrayViewMut::U64(x))?;
+            compress_decompress(-42_i64..42, |x| AnyArrayViewMut::I64(x))?;
+            compress_decompress((-42_i16..42).map(f32::from), |x| AnyArrayViewMut::F32(x))?;
+            compress_decompress((-42_i16..42).map(f64::from), |x| AnyArrayViewMut::F64(x))?;
+        }
 
         Ok(())
     }
