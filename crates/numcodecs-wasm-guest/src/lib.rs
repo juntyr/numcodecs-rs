@@ -30,6 +30,7 @@ use numcodecs::StaticCodec;
 #[cfg(target_arch = "wasm32")]
 use ::{
     numcodecs::{Codec, DynCodecType, StaticCodec, StaticCodecType},
+    schemars as _,
     serde::Deserialize,
 };
 
