@@ -25,6 +25,11 @@ jobs:
           toolchain: nightly
           override: true
 
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+
       - name: Build the Documentation
         run: |
           RUSTDOCFLAGS="\

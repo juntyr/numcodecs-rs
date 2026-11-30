@@ -27,6 +27,9 @@ serde_repr = { workspace = true }
 thiserror = { workspace = true }
 twofloat = { workspace = true, features = ["std"] }
 
+[dev-dependencies]
+serde_json = { workspace = true, features = ["std"] }
+
 [lints]
 workspace = true
 
