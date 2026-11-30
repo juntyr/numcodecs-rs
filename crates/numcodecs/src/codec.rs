@@ -155,17 +155,9 @@ impl<T: StaticCodec> DynCodecType for StaticCodecType<T> {
         // TODO: perhaps this could be done as a more generally applicable
         //       transformation instead
         settings.inline_subschemas = true;
-
-        let mut schema = settings
+        settings
             .into_generator()
-            .into_root_schema_for::<T::Config<'static>>();
-
-        if let Some(schema) = schema.as_object_mut() {
-            schema.sort_keys();
-            schema.values_mut().for_each(Value::sort_all_objects);
-        }
-
-        schema
+            .into_root_schema_for::<T::Config<'static>>()
     }
 
     fn codec_from_config<'de, D: Deserializer<'de>>(

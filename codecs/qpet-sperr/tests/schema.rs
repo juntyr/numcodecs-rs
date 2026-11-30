@@ -10,14 +10,16 @@ use numcodecs_qpet_sperr::QpetSperrCodec;
 
 #[test]
 fn schema() {
-    let schema = format!(
-        "{:#}",
-        StaticCodecType::<QpetSperrCodec>::of()
-            .codec_config_schema()
-            .to_value()
-    );
+    let schema = StaticCodecType::<QpetSperrCodec>::of()
+        .codec_config_schema()
+        .to_value();
 
-    if schema != include_str!("schema.json") {
+    #[expect(clippy::manual_assert, clippy::panic)]
+    if Some(&schema)
+        != serde_json::from_str(include_str!("schema.json"))
+            .ok()
+            .as_ref()
+    {
         panic!("QPET-SPERR schema has changed\n===\n{schema}\n===");
     }
 }

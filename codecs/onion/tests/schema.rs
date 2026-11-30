@@ -7,14 +7,16 @@ use numcodecs_onion::OnionCodec;
 
 #[test]
 fn schema() {
-    let schema = format!(
-        "{:#}",
-        StaticCodecType::<OnionCodec>::of()
-            .codec_config_schema()
-            .to_value()
-    );
+    let schema = StaticCodecType::<OnionCodec>::of()
+        .codec_config_schema()
+        .to_value();
 
-    if schema != include_str!("schema.json") {
+    #[expect(clippy::manual_assert, clippy::panic)]
+    if Some(&schema)
+        != serde_json::from_str(include_str!("schema.json"))
+            .ok()
+            .as_ref()
+    {
         panic!("Onion schema has changed\n===\n{schema}\n===");
     }
 }

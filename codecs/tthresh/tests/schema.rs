@@ -10,14 +10,16 @@ use numcodecs_tthresh::TthreshCodec;
 
 #[test]
 fn schema() {
-    let schema = format!(
-        "{:#}",
-        StaticCodecType::<TthreshCodec>::of()
-            .codec_config_schema()
-            .to_value()
-    );
+    let schema = StaticCodecType::<TthreshCodec>::of()
+        .codec_config_schema()
+        .to_value();
 
-    if schema != include_str!("schema.json") {
+    #[expect(clippy::manual_assert, clippy::panic)]
+    if Some(&schema)
+        != serde_json::from_str(include_str!("schema.json"))
+            .ok()
+            .as_ref()
+    {
         panic!("Tthresh schema has changed\n===\n{schema}\n===");
     }
 }
