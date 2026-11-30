@@ -3,7 +3,7 @@
 //! [CI Status]: https://img.shields.io/github/actions/workflow/status/juntyr/numcodecs-rs/ci.yml?branch=main
 //! [workflow]: https://github.com/juntyr/numcodecs-rs/actions/workflows/ci.yml?query=branch%3Amain
 //!
-//! [MSRV]: https://img.shields.io/badge/MSRV-1.87.0-blue
+//! [MSRV]: https://img.shields.io/badge/MSRV-1.88.0-blue
 //! [repo]: https://github.com/juntyr/numcodecs-rs
 //!
 //! [Latest Version]: https://img.shields.io/crates/v/numcodecs-zstd
@@ -31,6 +31,9 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use thiserror::Error;
 // Only used to explicitly enable the `no_wasm_shim` feature in zstd/zstd-sys
 use zstd_sys as _;
+
+#[cfg(test)]
+use ::serde_json as _;
 
 type ZstdCodecVersion = StaticCodecVersion<0, 1, 0>;
 
@@ -108,6 +111,7 @@ impl StaticCodec for ZstdCodec {
 
 #[derive(Clone, Copy, JsonSchema)]
 #[schemars(transparent)]
+#[schemars(inline)]
 /// Zstandard compression level.
 ///
 /// The level ranges from small (fastest) to large (best compression).
