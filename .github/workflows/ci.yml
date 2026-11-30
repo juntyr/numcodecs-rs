@@ -84,10 +84,8 @@ jobs:
       - name: Set libclang path
         run: |
           RESOURCE_DIR="$(clang -print-resource-dir)"
-          echo "LLVM_CONFIG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
-          ls /usr/lib
-          ls /usr/bin
-          which llvm-config
+          CLANG_VERSION="$(basename $RESOURCE_DIR)"
+          echo "LLVM_CONFIG_PATH=/usr/bin/llvm-config-${CLANG_VERSION}" | tee -a $GITHUB_ENV
 
       - name: Check the powerset
         run: |
