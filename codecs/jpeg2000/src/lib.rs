@@ -492,7 +492,7 @@ impl fmt::Display for Jpeg2000DType {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used)]
+#[expect(clippy::unwrap_used)]
 mod tests {
     use ndarray::{Ix0, Ix1, Ix2, Ix3, Ix4};
 

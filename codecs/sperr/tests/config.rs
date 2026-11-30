@@ -1,4 +1,6 @@
 #![expect(missing_docs)]
+#![expect(clippy::unwrap_used)]
+#![expect(clippy::float_cmp)]
 
 use ::{ndarray as _, num_traits as _, postcard as _, schemars as _, sperr as _, thiserror as _};
 

@@ -108,7 +108,8 @@ num-traits = { version = "0.2.19", default-features = false }
 openjpeg-sys = { version = "1.0", default-features = false }
 pco = { version = "1.0", default-features = false }
 polonius-the-crab = { version = "0.4", default-features = false }
-postcard = { version = "1.0.8", default-features = false }
+# postcard 1.2 requires MSRV 1.88
+postcard = { version = "1.0.8,<1.2", default-features = false }
 pyodide-webassembly-runtime-layer = { version = "0.10.1", default-features = false }
 pyo3 = { version = "0.26", default-features = false }
 pyo3-error = { version = "0.6", default-features = false }
@@ -174,6 +175,7 @@ todo = "warn"
 unimplemented = "warn"
 unreachable = "warn"
 module_name_repetitions = "allow"
+redundant_field_names = "allow"
 
 cargo = { priority = -1, level = "warn" }
 cargo_common_metadata = "warn"

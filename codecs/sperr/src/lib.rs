@@ -243,7 +243,7 @@ pub struct SperrCodingError(sperr::Error);
 /// - [`SperrCodecError::HeaderEncodeFailed`] if encoding the header failed
 /// - [`SperrCodecError::SperrEncodeFailed`] if encoding with SPERR failed
 /// - [`SperrCodecError::SliceEncodeFailed`] if encoding a slice failed
-#[allow(clippy::missing_panics_doc)]
+#[expect(clippy::missing_panics_doc)]
 pub fn compress<T: SperrElement, S: Data<Elem = T>, D: Dimension>(
     data: ArrayBase<S, D>,
     mode: &SperrCompressionMode,
@@ -282,7 +282,7 @@ pub fn compress<T: SperrElement, S: Data<Elem = T>, D: Dimension>(
         while slice.ndim() < 3 {
             slice = slice.insert_axis(Axis(0));
         }
-        #[allow(clippy::unwrap_used)]
+        #[expect(clippy::unwrap_used)]
         // slice must now have at least three axes, and all but the last three
         //  must be of size 1
         let slice = slice.into_shape_with_order((depth, height, width)).unwrap();
@@ -363,7 +363,7 @@ pub fn decompress(encoded: &[u8]) -> Result<AnyArray, SperrCodecError> {
             while slice.ndim() < 3 {
                 slice = slice.insert_axis(Axis(0));
             }
-            #[allow(clippy::unwrap_used)]
+            #[expect(clippy::unwrap_used)]
             // slice must now have at least three axes, and all but the last
             //  three must be of size 1
             let slice = slice.into_shape_with_order((depth, height, width)).unwrap();
@@ -495,7 +495,7 @@ impl fmt::Display for SperrDType {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used)]
+#[expect(clippy::unwrap_used)]
 mod tests {
     use ndarray::{Ix0, Ix1, Ix2, Ix3, Ix4};
 

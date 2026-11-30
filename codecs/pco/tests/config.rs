@@ -1,4 +1,5 @@
 #![expect(missing_docs)]
+#![expect(clippy::unwrap_used)]
 
 use std::num::{NonZero, NonZeroUsize};
 

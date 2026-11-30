@@ -10,14 +10,16 @@ use numcodecs_pco::Pcodec;
 
 #[test]
 fn schema() {
-    let schema = format!(
-        "{:#}",
-        StaticCodecType::<Pcodec>::of()
-            .codec_config_schema()
-            .to_value()
-    );
+    let schema = StaticCodecType::<Pcodec>::of()
+        .codec_config_schema()
+        .to_value();
 
-    if schema != include_str!("schema.json") {
+    #[expect(clippy::panic)]
+    if Some(&schema)
+        != serde_json::from_str(include_str!("schema.json"))
+            .ok()
+            .as_ref()
+    {
         panic!("Pcodec schema has changed\n===\n{schema}\n===");
     }
 }

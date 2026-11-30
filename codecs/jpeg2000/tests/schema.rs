@@ -10,14 +10,16 @@ use numcodecs_jpeg2000::Jpeg2000Codec;
 
 #[test]
 fn schema() {
-    let schema = format!(
-        "{:#}",
-        StaticCodecType::<Jpeg2000Codec>::of()
-            .codec_config_schema()
-            .to_value()
-    );
+    let schema = StaticCodecType::<Jpeg2000Codec>::of()
+        .codec_config_schema()
+        .to_value();
 
-    if schema != include_str!("schema.json") {
+    #[expect(clippy::panic)]
+    if Some(&schema)
+        != serde_json::from_str(include_str!("schema.json"))
+            .ok()
+            .as_ref()
+    {
         panic!("Jpeg2000 schema has changed\n===\n{schema}\n===");
     }
 }

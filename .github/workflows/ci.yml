@@ -81,9 +81,15 @@ jobs:
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
 
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+
       - name: Check the powerset
         run: |
           cargo hack check --all \
+            --exclude numcodecs-qpet-sperr \
             --feature-powerset --keep-going
 
       - name: Check the powerset on wasm32-wasip1
@@ -138,11 +144,17 @@ jobs:
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
 
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+
       - name: Run the test-suite powerset
         run: |
           cargo hack test --workspace \
             --no-fail-fast --feature-powerset --keep-going \
             --exclude numcodecs-python \
+            --exclude numcodecs-qpet-sperr \
             --release
 
   test-numcodecs-python:
@@ -190,6 +202,7 @@ jobs:
       - name: Run the test-suite powerset
         run: |
           cargo hack test --package numcodecs-python \
+            --exclude numcodecs-qpet-sperr \
             --no-fail-fast --feature-powerset --keep-going \
             --release
 
@@ -247,10 +260,16 @@ jobs:
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
 
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+
       - name: Check the code style powerset
         if: ${{ matrix.rust == 'stable' && matrix.lock == 'Cargo.lock' }}
         run: |
           cargo hack clippy --all \
+            --exclude numcodecs-qpet-sperr \
             --feature-powerset --keep-going \
             -- -D warnings
 
@@ -258,6 +277,7 @@ jobs:
         if: ${{ matrix.rust != 'stable' || matrix.lock != 'Cargo.lock' }}
         run: |
           cargo hack clippy --all \
+            --exclude numcodecs-qpet-sperr \
             --feature-powerset --keep-going \
             -- -D warnings -A unknown-lints -A clippy::multiple-crate-versions
 

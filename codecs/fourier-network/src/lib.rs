@@ -49,6 +49,9 @@ use thiserror::Error;
 // FIXME: bytemuck 1.24 fails to compile on 1.87
 use ::bytemuck as _;
 
+// FIXME: burn-core depends on uuid which from 1.27 onwards requires MSRV 1.89
+use ::uuid as _;
+
 // FIXME: burn-common -> cubecl-common brings in wasm-bindgen
 //        wasm-bindgen v0.2.115 has an unresolved import in wasm32-wasi
 use ::wasm_bindgen as _;

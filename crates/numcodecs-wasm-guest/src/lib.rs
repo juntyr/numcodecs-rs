@@ -18,6 +18,8 @@
 //! wasm32 guest-side bindings for the [`numcodecs`] API, which allows you to
 //! export one [`StaticCodec`] from a WASM component.
 
+#![allow(clippy::multiple_crate_versions)]
+
 // Required in docs and the [`export_codec`] macro
 #[doc(hidden)]
 pub use numcodecs;
@@ -27,8 +29,8 @@ use numcodecs::StaticCodec;
 
 #[cfg(target_arch = "wasm32")]
 use ::{
-    numcodecs::{Codec, StaticCodec},
-    schemars::schema_for,
+    numcodecs::{Codec, DynCodecType, StaticCodec, StaticCodecType},
+    schemars as _,
     serde::Deserialize,
 };
 
@@ -138,8 +140,9 @@ impl<T: StaticCodec> wit::codec::Guest for T {
     }
 
     fn codec_config_schema() -> wit::types::JsonSchema {
-        schema_for!(<Self as StaticCodec>::Config<'static>)
-            .as_value()
+        StaticCodecType::<Self>::of()
+            .codec_config_schema()
+            .to_value()
             .to_string()
     }
 }

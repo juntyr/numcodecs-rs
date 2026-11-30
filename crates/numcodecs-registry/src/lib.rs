@@ -215,7 +215,7 @@ macro_rules! export_global {
             static _GLOBAL_REGISTRY: LazyLock<ErasedRegistry> =
                 LazyLock::new(|| ErasedRegistry::new($init));
 
-            #[allow(improper_ctypes, unsafe_code)]
+            #[expect(improper_ctypes, unsafe_code)]
             #[unsafe(no_mangle)]
             extern "C" fn _numcodecs_registry_get_global_registry() -> &'static ErasedRegistry {
                 LazyLock::force(&_GLOBAL_REGISTRY)

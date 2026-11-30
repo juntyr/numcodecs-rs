@@ -122,7 +122,7 @@ pub fn transform_wasm_component(wasm_component: impl Into<Vec<u8>>) -> Result<Ve
         }
     }
 
-    assert!(unresolved_imports.into_vec().is_empty());
+    assert_eq!(unresolved_imports.as_slice(), []);
 
     // export the numcodecs:abc/codec interface
     let numcodecs_codecs_str = &format!("{codec_interface}");

@@ -71,6 +71,7 @@ impl fmt::Display for LinearQuantizeDType {
     }
 }
 
+#[allow(clippy::used_underscore_items)]
 /// Number of bins for quantization, written in base-2 scientific notation.
 ///
 /// The binary `#[repr(u8)]` value of each variant is equivalent to the binary

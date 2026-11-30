@@ -266,7 +266,7 @@ pub struct QpetSperrCodingError(qpet_sperr::Error);
 /// - [`QpetSperrCodecError::QpetSperrEncodeFailed`] if encoding with
 ///   QPET-SPERR failed
 /// - [`QpetSperrCodecError::SliceEncodeFailed`] if encoding a slice failed
-#[allow(clippy::missing_panics_doc)]
+#[expect(clippy::missing_panics_doc)]
 pub fn compress<T: QpetSperrElement, S: Data<Elem = T>, D: Dimension>(
     data: ArrayBase<S, D>,
     mode: &QpetSperrCompressionMode,
@@ -305,7 +305,7 @@ pub fn compress<T: QpetSperrElement, S: Data<Elem = T>, D: Dimension>(
         while slice.ndim() < 3 {
             slice = slice.insert_axis(Axis(0));
         }
-        #[allow(clippy::unwrap_used)]
+        #[expect(clippy::unwrap_used)]
         // slice must now have at least three axes, and all but the last three
         //  must be of size 1
         let slice = slice.into_shape_with_order((depth, height, width)).unwrap();
@@ -394,7 +394,7 @@ pub fn decompress(encoded: &[u8]) -> Result<AnyArray, QpetSperrCodecError> {
             while slice.ndim() < 3 {
                 slice = slice.insert_axis(Axis(0));
             }
-            #[allow(clippy::unwrap_used)]
+            #[expect(clippy::unwrap_used)]
             // slice must now have at least three axes, and all but the last
             //  three must be of size 1
             let slice = slice.into_shape_with_order((depth, height, width)).unwrap();
@@ -526,10 +526,8 @@ impl fmt::Display for QpetSperrDType {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used)]
+#[expect(clippy::unwrap_used)]
 mod tests {
-    use std::f64;
-
     use ndarray::{Ix0, Ix1, Ix2, Ix3, Ix4};
 
     use super::*;
@@ -602,6 +600,7 @@ mod tests {
 
     #[test]
     fn all_modes() {
+        #[expect(clippy::single_element_loop)]
         for mode in [QpetSperrCompressionMode::SymbolicQuantityOfInterest {
             qoi: String::from("x^2"),
             qoi_block_size: default_qoi_block_size(),
@@ -685,7 +684,7 @@ mod tests {
         let decoded = decompress(&encoded).unwrap();
 
         assert_eq!(decoded.dtype(), AnyArrayDType::F64);
-        assert_eq!(decoded.len(), 64 * 64 * 1);
+        assert_eq!(decoded.len(), 64 * 64 /* * 1 */);
         assert_eq!(decoded.shape(), &[64, 64, 1]);
     }
 }
