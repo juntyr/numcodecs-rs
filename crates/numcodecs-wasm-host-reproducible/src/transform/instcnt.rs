@@ -5,6 +5,7 @@ use semver::Version;
 use wasm_component_layer::{InterfaceIdentifier, PackageIdentifier, PackageName};
 use wasm_encoder::reencode::{self, Reencode};
 
+#[allow(clippy::empty_enums)]
 pub enum InstructionCounterInjecter {}
 
 impl InstructionCounterInjecter {
