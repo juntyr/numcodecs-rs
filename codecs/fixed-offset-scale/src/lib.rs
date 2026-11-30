@@ -125,6 +125,7 @@ impl StaticCodec for FixedOffsetScaleCodec {
     }
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`FixedOffsetScaleCodec`].
 pub enum FixedOffsetScaleCodecError {

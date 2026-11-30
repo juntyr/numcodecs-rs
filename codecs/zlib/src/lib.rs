@@ -124,6 +124,7 @@ impl StaticCodec for ZlibCodec {
     }
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`ZlibCodec`].
 pub enum ZlibCodecError {

@@ -136,6 +136,7 @@ impl JsonSchema for NonNegative<f64> {
     }
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`RoundCodec`].
 pub enum RoundCodecError {

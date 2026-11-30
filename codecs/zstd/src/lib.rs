@@ -139,6 +139,7 @@ impl<'de> Deserialize<'de> for ZstdLevel {
     }
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`ZstdCodec`].
 pub enum ZstdCodecError {

@@ -117,6 +117,7 @@ pub const fn into_wit_any_array_dtype(
     Ok(dtype)
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 pub enum AnyArrayConversionError {
     #[error("numcodecs-wasm-guest received an array of an invalid shape")]

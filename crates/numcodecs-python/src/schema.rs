@@ -352,6 +352,7 @@ fn extend_parameters_from_one_of_schema<'a>(
     }
 }
 
+#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 pub enum SchemaError {
     #[error("codec class' cached config schema is invalid")]
