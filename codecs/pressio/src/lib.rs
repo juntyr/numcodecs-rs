@@ -628,6 +628,7 @@ impl Serialize for None {
 
 impl<'de> Deserialize<'de> for None {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[allow(clippy::empty_enums)]
         enum Never {}
 
         impl<'de> Deserialize<'de> for Never {
