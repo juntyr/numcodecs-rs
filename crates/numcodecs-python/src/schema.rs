@@ -572,14 +572,21 @@ impl serde_json::ser::Formatter for JsonToPythonFormatter {
 
 #[cfg(test)]
 mod tests {
-    use schemars::{JsonSchema, schema_for};
+    use numcodecs::{Codec, DynCodecType, StaticCodec, StaticCodecType};
+    use schemars::JsonSchema;
+    use serde::{Deserialize, Serialize};
 
     use super::*;
 
     #[test]
     fn schema() {
         assert_eq!(
-            format!("{}", schema_for!(MyCodec).to_value()),
+            format!(
+                "{}",
+                StaticCodecType::<MyCodec>::of()
+                    .codec_config_schema()
+                    .to_value()
+            ),
             r#"{"type":"object","properties":{"param":{"type":["integer","null"],"format":"int32","description":"An optional integer value."}},"unevaluatedProperties":false,"oneOf":[{"type":"object","description":"Mode a.\n\nIt gets another line.","properties":{"value":{"type":"boolean","description":"A boolean value. And some really, really, really, long first\nline that wraps around.\n\nWith multiple lines of comments."},"common":{"type":"string","description":"A common string value.\n\nSomething else here."},"mode":{"type":"string","const":"A"}},"required":["mode","value","common"]},{"type":"object","description":"Mode b.","properties":{"common":{"type":"string","description":"A common string value.\n\nSomething else here."},"mode":{"type":"string","const":"B"}},"required":["mode","common"]}],"description":"A codec that does something on encoding and decoding.\n\nWith multiple lines of comments.","title":"MyCodec","$schema":"https://json-schema.org/draft/2020-12/schema"}"#
         );
     }
@@ -587,7 +594,7 @@ mod tests {
     #[test]
     fn docs() {
         assert_eq!(
-            docs_from_schema(&schema_for!(MyCodec)).as_deref(),
+            docs_from_schema(&StaticCodecType::<MyCodec>::of().codec_config_schema()).as_deref(),
             Some(
                 r#"A codec that does something on encoding and decoding.
 
@@ -619,14 +626,13 @@ value : ..., optional
     #[test]
     fn signature() {
         assert_eq!(
-            signature_from_schema(&schema_for!(MyCodec)),
+            signature_from_schema(&StaticCodecType::<MyCodec>::of().codec_config_schema()),
             "self, common, mode, param=None, value=None",
         );
     }
 
-    #[expect(dead_code)]
-    #[derive(JsonSchema)]
-    #[schemars(deny_unknown_fields)]
+    #[derive(Clone, Serialize, Deserialize, JsonSchema)]
+    #[serde(deny_unknown_fields)]
     /// A codec that does something on encoding and decoding.
     ///
     /// With multiple lines of comments.
@@ -639,10 +645,9 @@ value : ..., optional
         config: Config,
     }
 
-    #[expect(dead_code)]
-    #[derive(JsonSchema)]
-    #[schemars(tag = "mode")]
-    #[schemars(deny_unknown_fields)]
+    #[derive(Clone, Serialize, Deserialize, JsonSchema)]
+    #[serde(tag = "mode")]
+    #[serde(deny_unknown_fields)]
     enum Config {
         /// Mode a.
         ///
@@ -665,5 +670,42 @@ value : ..., optional
             /// Something else here.
             common: String,
         },
+    }
+
+    impl Codec for MyCodec {
+        type Error = numcodecs::AnyArrayAssignError;
+
+        fn encode(&self, data: numcodecs::AnyCowArray) -> Result<numcodecs::AnyArray, Self::Error> {
+            Ok(data.into_owned())
+        }
+
+        fn decode(
+            &self,
+            encoded: numcodecs::AnyCowArray,
+        ) -> Result<numcodecs::AnyArray, Self::Error> {
+            Ok(encoded.into_owned())
+        }
+
+        fn decode_into(
+            &self,
+            encoded: numcodecs::AnyArrayView,
+            mut decoded: numcodecs::AnyArrayViewMut,
+        ) -> Result<(), Self::Error> {
+            decoded.assign(&encoded)
+        }
+    }
+
+    impl StaticCodec for MyCodec {
+        const CODEC_ID: &'static str = "my-codec";
+
+        type Config<'de> = Self;
+
+        fn from_config(config: Self::Config<'_>) -> Self {
+            config
+        }
+
+        fn get_config(&self) -> numcodecs::StaticCodecConfig<'_, Self> {
+            numcodecs::StaticCodecConfig::from(self)
+        }
     }
 }

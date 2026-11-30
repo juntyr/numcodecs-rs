@@ -81,6 +81,11 @@ jobs:
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
 
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
+
       - name: Check the powerset
         run: |
           cargo hack check --all \
@@ -137,6 +142,11 @@ jobs:
       - name: Rename ${{ matrix.lock }} to Cargo.lock
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
+
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
 
       - name: Run the test-suite powerset
         run: |
@@ -246,6 +256,11 @@ jobs:
       - name: Rename ${{ matrix.lock }} to Cargo.lock
         run: mv ${{ matrix.lock }} Cargo.lock
         if: ${{ matrix.lock != 'Cargo.lock' }}
+
+      - name: Set libclang path
+        run: |
+          RESOURCE_DIR="$(clang -print-resource-dir)"
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
 
       - name: Check the code style powerset
         if: ${{ matrix.rust == 'stable' && matrix.lock == 'Cargo.lock' }}
