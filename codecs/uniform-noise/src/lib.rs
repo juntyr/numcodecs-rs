@@ -108,7 +108,6 @@ impl StaticCodec for UniformNoiseCodec {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`UniformNoiseCodec`].
 pub enum UniformNoiseCodecError {

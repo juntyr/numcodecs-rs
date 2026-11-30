@@ -199,7 +199,6 @@ impl StaticCodec for RandomProjectionCodec {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`RandomProjectionCodec`].
 pub enum RandomProjectionCodecError {

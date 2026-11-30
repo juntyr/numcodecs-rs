@@ -241,7 +241,6 @@ impl JsonSchema for Positive<f64> {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`FourierNetworkCodec`].
 pub enum FourierNetworkCodecError {

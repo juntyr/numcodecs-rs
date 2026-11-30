@@ -1,5 +1,3 @@
-#![expect(clippy::redundant_field_names)]
-
 use std::num::NonZeroUsize;
 
 use burn::{

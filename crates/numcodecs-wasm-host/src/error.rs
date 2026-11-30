@@ -1,6 +1,5 @@
 use std::sync::Arc;
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, thiserror::Error)]
 #[error(transparent)]
 /// Opaque error type for errors that occur within the WebAssembly runtime.

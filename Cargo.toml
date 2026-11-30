@@ -175,6 +175,7 @@ todo = "warn"
 unimplemented = "warn"
 unreachable = "warn"
 module_name_repetitions = "allow"
+redundant_field_names = "allow"
 
 cargo = { priority = -1, level = "warn" }
 cargo_common_metadata = "warn"

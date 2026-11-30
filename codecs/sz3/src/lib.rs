@@ -250,7 +250,6 @@ impl StaticCodec for Sz3Codec {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`Sz3Codec`].
 pub enum Sz3CodecError {

@@ -343,7 +343,6 @@ struct ReinterpretCodecConfig {
     decode_dtype: AnyArrayDType,
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`ReinterpretCodec`].
 pub enum ReinterpretCodecError {

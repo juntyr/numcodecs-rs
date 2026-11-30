@@ -208,7 +208,6 @@ impl StaticCodec for SwizzleReshapeCodec {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`SwizzleReshapeCodec`].
 pub enum SwizzleReshapeCodecError {

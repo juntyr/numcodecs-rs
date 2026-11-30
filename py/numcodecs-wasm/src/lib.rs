@@ -1,3 +1,6 @@
+#![allow(clippy::multiple_crate_versions)]
+#![expect(missing_docs)] // FIXME
+
 use numcodecs_python::{PyCodec, PyCodecAdapter, PyCodecClass};
 use numcodecs_wasm_host_reproducible::{ReproducibleWasmCodec, ReproducibleWasmCodecType};
 use pyo3::{exceptions::PyTypeError, prelude::*};

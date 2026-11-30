@@ -152,7 +152,6 @@ impl StaticCodec for Jpeg2000Codec {
     }
 }
 
-#[allow(clippy::redundant_field_names)]
 #[derive(Debug, Error)]
 /// Errors that may occur when applying the [`Jpeg2000Codec`].
 pub enum Jpeg2000CodecError {
