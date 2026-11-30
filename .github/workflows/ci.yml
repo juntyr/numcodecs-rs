@@ -84,7 +84,8 @@ jobs:
       - name: Set libclang path
         run: |
           RESOURCE_DIR="$(clang -print-resource-dir)"
-          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
+          echo "LLVM_CONFIG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+          which llvm-config
 
       - name: Check the powerset
         run: |
@@ -146,7 +147,7 @@ jobs:
       - name: Set libclang path
         run: |
           RESOURCE_DIR="$(clang -print-resource-dir)"
-          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
 
       - name: Run the test-suite powerset
         run: |
@@ -260,7 +261,7 @@ jobs:
       - name: Set libclang path
         run: |
           RESOURCE_DIR="$(clang -print-resource-dir)"
-          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" >> $GITHUB_ENV
+          echo "LIBCLANG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
 
       - name: Check the code style powerset
         if: ${{ matrix.rust == 'stable' && matrix.lock == 'Cargo.lock' }}
