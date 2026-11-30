@@ -102,13 +102,12 @@ where
                 codec_id: self.ty.codec_id.clone(),
             })?;
 
-        let result =
-            self.codec
-                .try_drop(&mut *store)
-                .map_err(|source| ReproducibleWasmCodecError::Runtime {
-                    codec_id: self.ty.codec_id.clone(),
-                    source,
-                });
+        let result = self.codec.try_drop(&mut *store).map_err(|source| {
+            ReproducibleWasmCodecError::Runtime {
+                codec_id: self.ty.codec_id.clone(),
+                source,
+            }
+        });
         let results = try_drop_instance(store, &self.instance, &self.ty.codec_id);
 
         result.and(results)
