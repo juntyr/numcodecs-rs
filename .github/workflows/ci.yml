@@ -85,6 +85,8 @@ jobs:
         run: |
           RESOURCE_DIR="$(clang -print-resource-dir)"
           echo "LLVM_CONFIG_PATH=${RESOURCE_DIR%/clang/*}" | tee -a $GITHUB_ENV
+          ls /usr/lib
+          ls /usr/bin
           which llvm-config
 
       - name: Check the powerset
