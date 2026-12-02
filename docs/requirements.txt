@@ -10,6 +10,7 @@ numcodecs_wasm_linear_quantize
 numcodecs_wasm_log
 numcodecs_wasm_onion
 numcodecs_wasm_pco
+numcodecs_wasm_pressio
 numcodecs_wasm_qpet_sperr
 numcodecs_wasm_random_projection
 numcodecs_wasm_reinterpret
